@@ -1,0 +1,50 @@
+﻿@model IEnumerable<SM_App.Models.Category>
+
+@{
+    ViewBag.Title = "Categories";
+}
+
+<h2>All Categories</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create", null, new { @class = "btn btn-primary" })
+</p>
+<table class="table table-bordered table-hover">
+
+    <tr class="table-primary">
+        <th>
+            @Html.DisplayNameFor(model => model.Category_Name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Description)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Date_Created)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Category_Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Date_Created)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { id = item.CategoryID }, new { @class = "btn btn-warning btn-sm" }) |
+                @Html.ActionLink("Delete", "Delete", new { id = item.CategoryID }, new
+           {
+               @class = "btn btn-danger btn-sm",
+               onclick = "return confirm('Are you sure you want to delete this category?');"
+           })
+            </td>
+        </tr>
+    }
+
+</table>

@@ -1,0 +1,68 @@
+﻿@model IEnumerable<SM_App.Models.Order>
+
+@{
+    ViewBag.Title = "Orders";
+}
+
+<h2>All Orders</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create", null, new { @class = "btn btn-primary" })
+</p>
+<table class="table table-bordered table-hover">
+
+    <tr class="table-primary">
+        <th>
+            @Html.DisplayNameFor(model => model.Order_Date)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Order_Status)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Payment_Status)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Total_Amount)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Discount_Amount)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Customer.First_Name)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Order_Date)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Order_Status)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Payment_Status)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Total_Amount)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Discount_Amount)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Customer.First_Name)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { id = item.OrderID }, new { @class = "btn btn-warning btn-sm" }) |
+                @Html.ActionLink("Delete", "Delete", new { id = item.OrderID }, new
+               {
+                   @class = "btn btn-danger btn-sm",
+                   onclick = "return confirm('Are you sure you want to delete this customer?');"
+               }))
+            </td>
+        </tr>
+    }
+
+</table>

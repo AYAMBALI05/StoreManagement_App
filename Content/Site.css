@@ -1,0 +1,48 @@
+﻿/* Set padding to keep content from hitting the edges */
+.body-content {
+    margin-top: 15px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Override the default bootstrap behavior where horizontal description lists 
+   will truncate terms that are too long to fit in the left column 
+*/
+.dl-horizontal dt {
+    white-space: normal;
+}
+
+/* Set width on the form input elements since they're 100% wide by default */
+input,
+select,
+textarea {
+    max-width: 280px;
+}
+
+/* Dashboard Cards */
+.dashboard-card {
+    border: 2px solid #d1d5db !important;
+    border-radius: 15px !important;
+    background-color: skyblue !important;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+    /* Hover Effect */
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0px 8px 20px rgba(0,0,0,0.12);
+    }
+
+    /* Card Headings */
+    .dashboard-card h2 {
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+
+    /* Card Numbers */
+    .dashboard-card h3 {
+        font-size: 45px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
